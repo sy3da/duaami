@@ -1,6 +1,8 @@
 {% assign settings = site.data.settings %}
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="topbar">
+{% if settings.email and settings.email != "" %}{% assign has_contact = true %}{% endif %}
+{% if settings.phone and settings.phone != "" %}{% assign has_contact = true %}{% endif %}
+<div class="topbar{% unless has_contact %} no-contact{% endunless %}">
   <div class="container topbar-inner">
     <div class="topbar-contact">
       {% if settings.email and settings.email != "" %}<a href="mailto:{{ settings.email }}">{{ settings.email }}</a>{% endif %}
