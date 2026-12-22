@@ -1,0 +1,21 @@
+---
+layout: default
+title: Website Editor
+permalink: /admin/
+sitemap: false
+noindex: true
+scripts:
+  - /assets/js/admin.js
+---
+<section class="page-header admin-page-header">
+  <div class="container">
+    <p class="eyebrow">For board members</p>
+    <h1>Website Editor</h1>
+  </div>
+</section>
+
+<section class="section admin-section">
+  <div class="container admin" id="admin-app" aria-live="polite">
+    {% include loading.html %}
+  </div>
+</section>

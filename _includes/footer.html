@@ -28,8 +28,9 @@
     </div>
   </div>
   <div class="footer-bottom">
-    <div class="container">
-      &copy; {{ site.time | date: "%Y" }} {{ site.title }}. All rights reserved.
+    <div class="container footer-bottom-inner">
+      <span>&copy; {{ site.time | date: "%Y" }} {{ site.title }}. All rights reserved.</span>
+      <a href="{{ '/admin/' | relative_url }}" rel="nofollow">Board member sign-in</a>
     </div>
   </div>
 </footer>

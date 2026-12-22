@@ -8,7 +8,9 @@ hero_image: ""
 email: info@duaami.com
 phone: ""
 facebook: ""
-membership_form_endpoint: ""
+# Web app URL of the Google Apps Script (google-apps-script/Code.gs), ending in /exec.
+# News, events, gallery, board and members are loaded from it, and membership applications are sent to it.
+content_api: "https://script.google.com/macros/s/AKfycbxcvWvIC4fPNpdekjK-B5QtLwlLk-p1sTILVZzoAnHFkwEtDRkqBKgBpfZbOIl3rvYB/exec"
 membership_fee: ""
 membership_note: >-
   Membership is open to every graduate of the University of Dhaka living in

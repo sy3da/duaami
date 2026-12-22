@@ -3,7 +3,6 @@ layout: default
 title: Home
 ---
 {% assign settings = site.data.settings %}
-{% assign today = site.time | date: "%Y-%m-%d" %}
 
 <section class="hero"{% if settings.hero_image and settings.hero_image != "" %} style="--hero-image: url('{{ settings.hero_image | relative_url }}')"{% endif %}>
   <div class="container hero-inner">
@@ -73,18 +72,7 @@ title: Home
       </div>
       <a class="text-link" href="{{ '/events/' | relative_url }}">All events &rarr;</a>
     </div>
-    {% assign events = site.events | sort: "date" %}
-    {% assign shown = 0 %}
-    <div class="event-list" data-upcoming-list>
-      {% for e in events %}
-        {% assign last_day = e.end_date | default: e.date | date: "%Y-%m-%d" %}
-        {% if last_day >= today and shown < 3 %}
-          {% include event-card.html event=e %}
-          {% assign shown = shown | plus: 1 %}
-        {% endif %}
-      {% endfor %}
-    </div>
-    <p class="empty"{% if shown > 0 %} hidden{% endif %} data-upcoming-empty>Nothing scheduled yet — new events will be posted here.</p>
+    <div data-render="events-upcoming" data-limit="3" aria-busy="true">{% include loading.html %}</div>
   </div>
 </section>
 
@@ -97,31 +85,11 @@ title: Home
       </div>
       <a class="text-link" href="{{ '/news/' | relative_url }}">All news &rarr;</a>
     </div>
-    {% if site.posts.size > 0 %}
-      <div class="news-grid">
-        {% for p in site.posts limit: 3 %}
-          {% include news-card.html post=p %}
-        {% endfor %}
-      </div>
-    {% else %}
-      <p class="empty">No news yet.</p>
-    {% endif %}
+    <div data-render="news" data-limit="3" aria-busy="true">{% include loading.html %}</div>
   </div>
 </section>
 
-{% assign preview_count = 0 %}
-{% capture gallery_preview %}
-  {% for album in site.data.gallery.albums %}
-    {% for photo in album.photos %}
-      {% if preview_count < 8 %}
-        {% include gallery-item.html photo=photo album=album.title %}
-        {% assign preview_count = preview_count | plus: 1 %}
-      {% endif %}
-    {% endfor %}
-  {% endfor %}
-{% endcapture %}
-{% if preview_count > 0 %}
-<section class="section alt">
+<section class="section alt" data-hide-when-empty hidden>
   <div class="container">
     <div class="section-head">
       <div>
@@ -130,10 +98,9 @@ title: Home
       </div>
       <a class="text-link" href="{{ '/gallery/' | relative_url }}">View all &rarr;</a>
     </div>
-    <div class="gallery-grid">{{ gallery_preview }}</div>
+    <div data-render="gallery-preview" data-limit="8"></div>
   </div>
 </section>
-{% endif %}
 
 <section class="cta">
   <div class="container cta-inner">

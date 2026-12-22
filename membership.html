@@ -32,15 +32,14 @@ permalink: /membership/
 
   <div class="card form-card">
     <h2>Membership Enrollment</h2>
-    {% if settings.membership_form_endpoint and settings.membership_form_endpoint != "" %}
+    {% if settings.content_api and settings.content_api != "" %}
       {% assign form_ready = true %}
     {% endif %}
     {% unless form_ready %}
       <p class="notice">Online enrollment is being set up. In the meantime, please email {% if settings.email and settings.email != "" %}<a href="mailto:{{ settings.email }}">{{ settings.email }}</a>{% else %}us{% endif %} to join.</p>
     {% endunless %}
-    <form class="enroll-form" action="{{ settings.membership_form_endpoint }}" method="POST" data-enroll-form>
-      <input type="hidden" name="_subject" value="New DUAA Michigan membership application">
-      <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off">
+    <form class="enroll-form" action="{{ settings.content_api }}" method="POST" data-enroll-form>
+      <input type="text" name="_gotcha" class="visually-hidden" tabindex="-1" autocomplete="off" aria-hidden="true">
 
       <fieldset>
         <legend>About you</legend>
