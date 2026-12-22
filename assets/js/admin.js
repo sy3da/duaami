@@ -524,7 +524,7 @@
     );
   };
 
-  var renderApplication = function (row) {
+  var renderApplication = function (row, keepScroll) {
     var a = find("applications", row);
     if (!a) {
       setFlash("error", "That application could not be found.");
@@ -534,6 +534,7 @@
       return html ? "<div><dt>" + label + "</dt><dd>" + html + "</dd></div>" : "";
     };
     var approved = a.Status === "Approved";
+    var paid = a.Paid === true;
     show(
       topBar() + backLink("#/applications", "Back to applications") +
       '<div class="admin-card" data-application data-row="' + a._row + '">' +
@@ -551,15 +552,19 @@
           detail("Public directory", a["List in directory"] === true ? "Yes, list me" : "No, keep me private") +
           detail("Message", a.Message ? '<span class="pre">' + esc(a.Message) + "</span>" : "") +
         "</dl>" +
-        '<label class="admin-check"><input type="checkbox" data-paid' + (a.Paid === true ? " checked" : "") + "> Membership fee has been paid</label>" +
+        '<label class="admin-check"><input type="checkbox" data-paid' + (paid ? " checked" : "") + "> Membership fee has been paid</label>" +
+        (!approved && !paid
+          ? '<p class="admin-help">Tick “Membership fee has been paid” first. Members appear on the website only after they have paid.</p>'
+          : "") +
         '<div class="admin-actions">' +
           (approved
             ? '<p class="admin-status success">Approved and added to the members list.</p>'
-            : '<button class="btn btn-gold btn-big" type="button" data-action="approve">Approve and add to members</button>') +
+            : '<button class="btn btn-gold btn-big" type="button" data-action="approve"' + (paid ? "" : " disabled") + ">Approve and add to members</button>") +
           (!a.Status || a.Status === "New" ? '<button class="btn btn-plain" type="button" data-action="decline">Decline</button>' : "") +
         "</div>" +
         '<p class="admin-status" role="status" data-save-status></p>' +
-      "</div>"
+      "</div>",
+      keepScroll
     );
   };
 
@@ -823,7 +828,8 @@
           setFlash("success", message);
           go("#/applications");
         } else {
-          setStatus(status, "success", "Saved.");
+          renderApplication(row, true);
+          setStatus(app.querySelector("[data-save-status]"), "success", "Saved.");
         }
       })
       .catch(function (err) {

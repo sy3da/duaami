@@ -163,6 +163,10 @@ function approveSelectedApplication() {
     ui.alert('That row has no applicant name.');
     return;
   }
+  if (app.Paid !== true) {
+    ui.alert('Tick the "Paid" box for ' + app.Name + ' first. Members appear on the website only after they have paid.');
+    return;
+  }
 
   const listed = app['List in directory'] === true;
   if (!listed) {
@@ -606,6 +610,10 @@ function adminMove_(p) {
 
 function adminApprove_(p) {
   const target = getRow_(TABS.applications, p.row, p.key);
+  if (target.record.Paid !== true) {
+    throw userError_('Please tick "Membership fee has been paid" before approving. ' +
+      'Members appear on the website only after they have paid.');
+  }
   const listed = addApplicationToMembers_(target.row, target.record);
   return {
     ok: true,
